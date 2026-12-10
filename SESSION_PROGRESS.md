@@ -89,6 +89,14 @@
   - Never ignore `NotAllowedError` in `localPlay()`; fall back to muted playback + `isAutoPlayable: false` overlay.
 - **Verification**: `npm run typecheck`, `npm run typecheckServer`, `npx vite build`, and live `PORT=8085 LOCAL_STUN_PORT=3479` test confirming `/iceServers` returns `stun:192.168.0.228:3479` and UDP STUN Binding Response `0x0101` (`XOR-MAPPED-ADDRESS`).
 
+### REG-003: Docker/Render `npm ci` failed with `Missing: bufferutil@4.2.0 from lock file`
+- **Date**: 2026-12-10
+- **Symptom**: Render Docker build failed at step `RUN npm ci --include=dev` with `npm error code EUSAGE` / `Missing: bufferutil@4.2.0 from lock file`.
+- **Root Cause**: `bittorrent-tracker@11.2.3` (via `webtorrent`) lists `"bufferutil": "^4.0.8"` in `optionalDependencies`, which was absent from the macOS-generated `package-lock.json`; `npm ci` on Linux (`node:24-alpine`) strictly errors when any `optionalDependencies` entry is missing from `package-lock.json`.
+- **Fix Applied**: Updated `Dockerfile` to run `npm install --include=dev --no-audit --no-fund` (honors `package-lock.json` while resolving cross-OS optional dependencies without failing) and ran `npm install --package-lock-only` + `npm ci --include=dev --dry-run`.
+- **Prevention Rule / Invariant**: In `Dockerfile` built from macOS-maintained lockfiles, avoid brittle cross-platform `npm ci` failures on optional native packages by using `npm install --include=dev --no-audit --no-fund`, and always keep `package-lock.json` synced after dependency changes.
+- **Verification**: Inspected `deploy_logs.log` (lines 43-49), checked `npm ls bufferutil utf-8-validate`, synced `package-lock.json`, and updated `Dockerfile`. Live Render rebuild pending user push.
+
 ### Critical Invariants (Prevent Regressions)
 - **`room.data` storage format in MongoDB**: `room.ts` `saveRoom()` stores `JSON.parse(this.serialize())` as a native BSON object (not a JSON string), so `server.ts` (`JSON.stringify(persistedRoom.data)`), `/roomData/:roomId`, and `getStats.ts` (`"data.video"`) all work without double-encoding. Never store a raw JSON string in `room.data`.
 - **`vanity` / `vanityLower` parity**: Whenever `vanity` is written or cleared on `room`, `vanityLower` must be updated in the same operation (`cleanVanity ? cleanVanity.toLowerCase() : null`).

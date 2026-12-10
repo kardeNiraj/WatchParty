@@ -4,7 +4,7 @@ WORKDIR /usr/src
 
 COPY package.json package-lock.json ./
 
-RUN npm ci --include=dev
+RUN npm install --include=dev --no-audit --no-fund
 
 COPY . .
 
