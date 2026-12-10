@@ -31,7 +31,7 @@
     "firebase-admin": "^11.11.1",
     "ioredis": "^5.8.2",
     "mongodb": "^7.10.0",
-    "node-ssh": "^13.2.1",
+    "node-ssh": "^14.0.0",
     "pm2": "^7.1.2",
     "qrcode": "^1.5.4",
     "socket.io": "^4.8.1"
