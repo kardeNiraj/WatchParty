@@ -1,0 +1,22 @@
+FROM node:24-alpine
+
+WORKDIR /usr/src
+
+COPY package.json package-lock.json ./
+
+RUN npm ci --include=dev
+
+COPY . .
+
+ARG VITE_FIREBASE_CONFIG=""
+ARG VITE_OAUTH_REDIRECT_HOSTNAME=""
+ARG VITE_SERVER_HOST=""
+ENV VITE_FIREBASE_CONFIG=$VITE_FIREBASE_CONFIG
+ENV VITE_OAUTH_REDIRECT_HOSTNAME=$VITE_OAUTH_REDIRECT_HOSTNAME
+ENV VITE_SERVER_HOST=$VITE_SERVER_HOST
+
+RUN npm run build
+
+ENV NODE_ENV=production
+
+CMD ["node", "server/server.ts"]

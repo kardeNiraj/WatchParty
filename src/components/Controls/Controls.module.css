@@ -1,0 +1,32 @@
+.controlsContainer {
+  position: absolute;
+  width: 100%;
+  bottom: 0px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+}
+
+.controls {
+  color: whitesmoke;
+  display: flex;
+  align-items: center;
+  line-height: 14px;
+  padding: 6px 10px;
+  gap: 8px;
+}
+
+@media only screen and (max-width: 600px) {
+  .controls {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px 8px;
+  }
+}
+
+.text {
+  font-weight: 700;
+  font-size: 0.8em;
+}
+
+.action {
+  cursor: pointer;
+}

@@ -1,0 +1,77 @@
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(22, 24, 29, 0.92);
+  width: 100%;
+  max-width: 100%;
+}
+
+.brandGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.brandLogo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.brandText {
+  text-transform: uppercase;
+  font-weight: 800;
+  font-size: clamp(20px, 4.5vw, 28px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.roomTitleBlock {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.roomTitleText {
+  font-size: clamp(18px, 4vw, 26px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+
+.actionsGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  max-width: 100%;
+}
+
+.socialIcons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media only screen and (max-width: 640px) {
+  .topBar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .actionsGroup {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

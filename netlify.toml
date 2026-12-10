@@ -1,0 +1,17 @@
+[build]
+  command = "npm run buildReact"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Netlify environment variables to configure in Site settings:
+# VITE_SERVER_HOST=https://api.yourdomain.com
+# VITE_OAUTH_REDIRECT_HOSTNAME=https://yourdomain.com
+# VITE_FIREBASE_CONFIG={"apiKey":...}
+
+# SPA fallback for React Router (/watch/:roomId, /r/:vanity, /create, etc.)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
